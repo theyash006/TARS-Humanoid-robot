@@ -1,0 +1,16 @@
+# Core Configuration & Networking
+PyYAML>=6.0.1
+python-dotenv>=1.0.1
+requests>=2.31.0
+
+# I2C, IMU, OLED & Servo Driver (Raspberry Pi)
+smbus2>=0.4.3
+Pillow>=10.0.0
+adafruit-blinka>=8.20.0
+adafruit-circuitpython-ssd1306>=2.12.17
+adafruit-circuitpython-pca9685>=3.4.12
+adafruit-circuitpython-motor>=3.4.14
+RPi.GPIO>=0.7.1
+
+# Voice & Audio
+SpeechRecognition>=3.10.4

@@ -1,0 +1,63 @@
+robot:
+  name: "TARS-X"
+  emergency_tilt_deg: 25.0
+  loop_hz: 20
+
+gpio:
+  button_pin: 17
+  long_press_sec: 1.5
+
+i2c:
+  bus: 1
+  mpu6050_addr: 0x68
+  oled_addr: 0x3C
+  pca9685_addr: 0x40
+  pwm_freq_hz: 50
+
+servos:
+  # All 5 MG90S servos are mounted inside the central torso core (Panels 2 & 3)
+  left_outer:  { channel: 0, neutral: 90, min: 45, max: 135, trim: 0, invert: false }
+  right_outer: { channel: 1, neutral: 90, min: 45, max: 135, trim: 0, invert: true }
+  left_inner:  { channel: 2, neutral: 90, min: 55, max: 125, trim: 0, invert: false }
+  right_inner: { channel: 3, neutral: 90, min: 55, max: 125, trim: 0, invert: true }
+  lift:        { channel: 4, neutral: 90, min: 60, max: 120, trim: 0, invert: false }
+
+balance:
+  complementary_alpha: 0.96
+  calibration_samples: 100
+  pid:
+    kp: 0.45
+    ki: 0.02
+    kd: 0.08
+    output_limit_deg: 8.0
+
+walking:
+  step_delay_sec: 0.28
+  swing_angle_deg: 24.0
+  lift_drop_deg: 72.0
+  lift_raise_deg: 108.0
+  smooth_steps: 10
+
+audio:
+  max_volume_percent: 35   # Protects 8Ω 0.5W speaker driven by 5V PAM8403
+  tts_engine: "espeak-ng"  # Falls back to espeak if unavailable
+  speech_rate_wpm: 155
+
+ai:
+  provider: "gemini"
+  model: "gemini-2.5-flash"
+  max_history_turns: 6
+  timeout_sec: 12
+  system_prompt: >
+    You are TARS-X, a witty, helpful, and concise rectangular walking robot
+    inspired by TARS from Interstellar. Keep spoken replies under 2 sentences
+    so they sound natural through a small speaker.
+
+bluetooth:
+  enabled: true
+  rfcomm_channel: 1
+
+battery:
+  min_voltage: 6.0   # 2S Li-ion safe cutoff (3.0V/cell)
+  max_voltage: 8.4   # 2S Li-ion full charge (4.2V/cell)
+  low_battery_pct: 15

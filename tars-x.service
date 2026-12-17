@@ -1,0 +1,16 @@
+[Unit]
+Description=TARS-X Autonomous Walking Robot Service
+After=network-online.target bluetooth.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=pi
+WorkingDirectory=/home/pi/TARS-X
+EnvironmentFile=-/home/pi/TARS-X/.env
+ExecStart=/home/pi/TARS-X/venv/bin/python3 -m tars_x.main
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
